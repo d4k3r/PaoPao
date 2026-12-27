@@ -1,0 +1,21 @@
+# Build output
+.gradle/
+build/
+/dist/
+local.properties
+*.apk
+
+# IDE
+.idea/
+*.iml
+.kotlin/
+
+# The original game and everything extracted from it stay on this machine
+/исходник/
+/app/original/
+
+# Release signing key
+/signing/
+
+__pycache__/
+.venv/
