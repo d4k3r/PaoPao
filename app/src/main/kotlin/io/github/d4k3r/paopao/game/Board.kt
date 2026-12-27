@@ -18,6 +18,8 @@ class Board(private val cells: IntArray = IntArray(SIZE)) {
 
     val isCleared: Boolean get() = cells.all { it == 0 }
 
+    fun copyCells(): IntArray = cells.copyOf()
+
     /** Puts down a full set of tiles in random order. */
     fun deal(random: Random) {
         val tiles = IntArray(COLUMNS * ROWS) { it / COPIES + 1 }
