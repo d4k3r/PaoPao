@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="side_panel">112dp</dimen>
+    <!-- Large enough already; scaling it with the system font would not fit the side panel. -->
+    <dimen name="hud_value">28dp</dimen>
+</resources>

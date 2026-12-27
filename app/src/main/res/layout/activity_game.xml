@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.GameActivity">
+
+    <LinearLayout
+        android:id="@+id/table"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false">
+
+        <LinearLayout
+            android:layout_width="@dimen/side_panel"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingVertical="24dp">
+
+            <TextView
+                style="@style/HudLabel"
+                android:text="@string/level" />
+
+            <TextView
+                android:id="@+id/level"
+                style="@style/HudValue"
+                android:layout_marginBottom="0dp"
+                tools:text="2" />
+
+            <ImageView
+                android:id="@+id/shift"
+                android:layout_width="match_parent"
+                android:layout_height="24dp"
+                android:layout_marginBottom="14dp"
+                android:scaleType="center"
+                tools:ignore="ContentDescription"
+                tools:src="@drawable/ic_shift_line" />
+
+            <TextView
+                style="@style/HudLabel"
+                android:text="@string/shuffles" />
+
+            <TextView
+                android:id="@+id/shuffles"
+                style="@style/HudValue"
+                tools:text="10" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <ImageButton
+                android:id="@+id/hint"
+                style="@style/RoundButton"
+                android:contentDescription="@string/hint"
+                android:src="@drawable/ic_hint" />
+        </LinearLayout>
+
+        <io.github.d4k3r.paopao.ui.BoardView
+            android:id="@+id/board"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:layout_width="@dimen/side_panel"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingVertical="24dp">
+
+            <TextView
+                style="@style/HudLabel"
+                android:text="@string/time" />
+
+            <TextView
+                android:id="@+id/clock"
+                style="@style/HudValue"
+                tools:text="9:41" />
+
+            <TextView
+                style="@style/HudLabel"
+                android:text="@string/score" />
+
+            <TextView
+                android:id="@+id/score"
+                style="@style/HudValue"
+                tools:text="1 240" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <ImageButton
+                android:id="@+id/pause"
+                style="@style/RoundButton"
+                android:contentDescription="@string/pause"
+                android:src="@drawable/ic_pause" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/notice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/card"
+        android:paddingHorizontal="28dp"
+        android:paddingVertical="16dp"
+        android:text="@string/no_moves"
+        android:textColor="@color/text"
+        android:textSize="20sp"
+        android:visibility="gone" />
+
+    <ScrollView
+        android:id="@+id/menu"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#99000000"
+        android:clickable="true"
+        android:fillViewport="false"
+        android:focusable="true">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/card"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="40dp"
+            android:paddingVertical="20dp">
+
+            <TextView
+                android:id="@+id/menu_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/text"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                tools:text="@string/pause" />
+
+            <TextView
+                android:id="@+id/menu_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="10dp"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.15"
+                android:textColor="@color/text"
+                android:textSize="16sp"
+                tools:text="@string/how_to_play" />
+
+            <Button
+                android:id="@+id/menu_primary"
+                style="@style/MenuButton"
+                android:background="@drawable/button_primary"
+                android:textColor="@color/on_accent"
+                tools:text="@string/resume" />
+
+            <Button
+                android:id="@+id/menu_secondary"
+                style="@style/MenuButton"
+                android:background="@drawable/button_secondary"
+                android:textColor="@color/text"
+                tools:text="@string/new_game" />
+
+            <LinearLayout
+                android:id="@+id/settings"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginTop="14dp"
+                android:gravity="center_vertical">
+
+                <Switch
+                    android:id="@+id/sound"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="32dp"
+                    android:switchPadding="12dp"
+                    android:text="@string/sound"
+                    android:textColor="@color/text"
+                    android:textSize="16sp" />
+
+                <Switch
+                    android:id="@+id/dark_tiles"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:switchPadding="12dp"
+                    android:text="@string/dark_tiles"
+                    android:textColor="@color/text"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
