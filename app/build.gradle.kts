@@ -22,11 +22,24 @@ android {
         }
     }
 
+    // Generated from the original game by tools/extract_assets.py, never committed.
+    sourceSets["main"].res.srcDir("original/res")
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
+
+val checkOriginalAssets = tasks.register("checkOriginalAssets") {
+    val sprites = file("original/res/drawable-nodpi/sprites.webp")
+    doLast {
+        if (!sprites.exists()) throw GradleException(
+            "The original artwork is missing. Run: python3 tools/extract_assets.py path/to/PAOPAO.EXE",
+        )
+    }
+}
+tasks.named("preBuild") { dependsOn(checkOriginalAssets) }
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
