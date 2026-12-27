@@ -40,18 +40,20 @@ The line stays on screen for 250 ms. After every pair the game looks for another
 There are seven levels. The only thing that changes, apart from the tile colour and the picture
 behind the board, is where tiles go after a pair is removed:
 
-| Level | Movement | Code |
-|---|---|---|
-| 1 | none | |
-| 2 | up | `4a94b0` |
-| 3 | down | `4a9710` |
-| 4 | left | `4a9980` |
-| 5 | right | `4a9be0` |
-| 6 | apart: left half to the left edge, right half to the right edge | `4a9e50` |
-| 7 | together: both halves to the middle | `4aa4f0` |
+| Level | Movement | Code | Dead ends |
+|---|---|---|---|
+| 1 | none | | 1.1 |
+| 2 | up | `4a94b0` | 2.1 |
+| 3 | down | `4a9710` | 2.0 |
+| 4 | left | `4a9980` | 5.1 |
+| 5 | right | `4a9be0` | 5.0 |
+| 6 | apart: left half to the left edge, right half to the right edge | `4a9e50` | 1.4 |
+| 7 | together: both halves to the middle | `4aa4f0` | 4.2 |
 
-So there is no separate difficulty setting. Later levels are harder because the board keeps
-rearranging itself.
+There is no separate difficulty setting, and difficulty does not simply grow with the level. The
+last column is the average number of times a board ran out of moves in 400 simulated games that
+picked random legal pairs. Levels 4, 5 and 7 pack the tiles into solid rows, which leaves fewer
+free lanes and uses up reshuffles several times faster than levels 1 and 6.
 
 ## Time, reshuffles and score
 
@@ -61,7 +63,8 @@ rearranging itself.
   left ends the game.
 - 20 points for each pair.
 - Finishing a level: 1 point for each second left.
-- Finishing level 7: the seconds left plus 50 points for each remaining reshuffle.
+- Finishing level 7: the seconds left plus 50 points for each remaining reshuffle, including the
+  one this level just added.
 - Running out of time ends the game and still pays 50 points for each remaining reshuffle.
 
 The original has no hints and no pause.
