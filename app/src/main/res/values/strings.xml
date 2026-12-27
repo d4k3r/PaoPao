@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">PaoPao</string>
-
-    <string name="level">Уровень</string>
-    <string name="shuffles">Перетасовки</string>
-    <string name="time">Время</string>
-    <string name="score">Очки</string>
-    <string name="hint">Подсказка</string>
-    <string name="pause">Пауза</string>
+    <string name="app_name" translatable="false">PaoPao</string>
     <string name="clock" translatable="false">%1$d:%2$02d</string>
 
-    <string name="how_to_play">Соединяйте одинаковые фишки линией,\nу которой не больше двух поворотов.</string>
-    <string name="game_in_progress">Уровень %1$d, очки: %2$s</string>
-    <string name="record">Рекорд: %s</string>
-    <string name="play">Играть</string>
-    <string name="resume">Продолжить</string>
-    <string name="new_game">Новая игра</string>
-    <string name="start_over">Начать заново?</string>
-    <string name="start_over_message">Текущая партия закончится.\nУровень %1$d, очки: %2$s</string>
-    <string name="start_over_confirm">Начать заново</string>
-    <string name="back">Назад</string>
-    <string name="sound">Звук</string>
-    <string name="dark_tiles">Тёмные фишки</string>
+    <string name="level">Level</string>
+    <string name="shuffles">Reshuffles</string>
+    <string name="time">Time</string>
+    <string name="score">Score</string>
+    <string name="hint">Hint</string>
+    <string name="pause">Pause</string>
 
-    <string name="level_cleared">Уровень %d пройден</string>
-    <string name="level_cleared_message">За оставшееся время: +%1$s\nЕщё одна перетасовка, теперь их %2$d\n\nДальше уровень %3$d: %4$s</string>
-    <string name="next_level">Дальше</string>
+    <string name="how_to_play">Connect two equal tiles with a line\nthat has no more than two turns.</string>
+    <string name="game_in_progress">Level %1$d, score: %2$s</string>
+    <string name="record">Best score: %s</string>
+    <string name="play">Play</string>
+    <string name="resume">Continue</string>
+    <string name="new_game">New game</string>
+    <string name="start_over">Start over?</string>
+    <string name="start_over_message">This ends the current game.\nLevel %1$d, score: %2$s</string>
+    <string name="start_over_confirm">Start over</string>
+    <string name="back">Back</string>
+    <string name="sound">Sound</string>
+    <string name="dark_tiles">Dark tiles</string>
 
-    <string name="no_moves">Ходов нет, перемешиваю</string>
-    <string name="won">Все уровни пройдены!</string>
-    <string name="time_up">Время вышло</string>
-    <string name="stuck">Ходов нет, перетасовки закончились</string>
-    <string name="time_bonus">За оставшееся время: +%s</string>
-    <string name="shuffle_bonus">За перетасовки: +%s</string>
-    <string name="final_score">Итог: %s</string>
-    <string name="new_record">Новый рекорд!</string>
+    <string name="level_cleared">Level %d cleared</string>
+    <string name="level_cleared_message">Time bonus: +%1$s\nOne more reshuffle, you now have %2$d\n\nNext is level %3$d: %4$s</string>
+    <string name="next_level">Next level</string>
 
-    <!-- Continues "Дальше уровень 2:" -->
-    <string name="shift_none">фишки стоят на месте</string>
-    <string name="shift_up">фишки сдвигаются вверх</string>
-    <string name="shift_down">фишки сдвигаются вниз</string>
-    <string name="shift_left">фишки сдвигаются влево</string>
-    <string name="shift_right">фишки сдвигаются вправо</string>
-    <string name="shift_apart">фишки расходятся от центра к краям</string>
-    <string name="shift_together">фишки сходятся к центру</string>
+    <string name="no_moves">No moves left, reshuffling</string>
+    <string name="won">All levels cleared!</string>
+    <string name="time_up">Time is up</string>
+    <string name="stuck">No moves and no reshuffles left</string>
+    <string name="time_bonus">Time bonus: +%s</string>
+    <string name="shuffle_bonus">Reshuffle bonus: +%s</string>
+    <string name="final_score">Final score: %s</string>
+    <string name="new_record">New best score!</string>
+
+    <!-- Continues "Next is level 2:" -->
+    <string name="shift_none">tiles stay in place</string>
+    <string name="shift_up">tiles move up</string>
+    <string name="shift_down">tiles move down</string>
+    <string name="shift_left">tiles move left</string>
+    <string name="shift_right">tiles move right</string>
+    <string name="shift_apart">tiles move from the middle to the sides</string>
+    <string name="shift_together">tiles move to the middle</string>
 </resources>

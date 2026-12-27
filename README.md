@@ -19,7 +19,8 @@ Added on top of the original:
 - unlimited hints, which prefer the tile that is already selected;
 - a clock instead of the shrinking bar;
 - pause, and a game that survives closing the app;
-- optional dark tiles.
+- optional dark tiles;
+- English and Russian texts, chosen by the language of the phone (Russian on a Russian phone, English on any other) or for the game alone in the system settings.
 
 One thing works differently: after a wrong pair the second tile stays selected instead of clearing both, which suits a touch screen better.
 

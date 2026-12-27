@@ -27,7 +27,6 @@ import io.github.d4k3r.paopao.game.Shift
 import io.github.d4k3r.paopao.game.findMove
 import io.github.d4k3r.paopao.ui.Sounds.Effect
 import java.text.NumberFormat
-import java.util.Locale
 
 /**
  * The only screen: the board with a panel on each side, and a menu on top of it for everything
@@ -52,8 +51,7 @@ class GameActivity : Activity() {
     private var playing = false
     private var clockSyncedAt = 0L
 
-    /** The texts are Russian whatever the language of the phone is, so the numbers are too. */
-    private val numbers = NumberFormat.getIntegerInstance(Locale.forLanguageTag("ru"))
+    private val numbers = NumberFormat.getIntegerInstance()
 
     private val handler = Handler(Looper.getMainLooper())
     private val tick = Runnable { syncClock() }
