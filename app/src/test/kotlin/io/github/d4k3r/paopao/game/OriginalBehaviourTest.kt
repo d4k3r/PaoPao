@@ -11,6 +11,18 @@ import org.junit.Test
 class OriginalBehaviourTest {
 
     @Test
+    fun `tiles shift the way they do in the original`() {
+        val cases = lines("original_shifts.txt")
+        assertEquals(150, cases.size)
+        for (case in cases) {
+            val (level, before, after) = case.split(" ")
+            val board = board(before)
+            Shift.entries[level.toInt()].apply(board)
+            assertEquals("level $level, $before", after, board.encode())
+        }
+    }
+
+    @Test
     fun `lines take the same route as in the original`() {
         var connected = 0
         for (case in lines("original_routes.txt")) {

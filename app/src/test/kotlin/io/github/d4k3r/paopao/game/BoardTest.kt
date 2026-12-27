@@ -45,6 +45,20 @@ class BoardTest {
     }
 
     @Test
+    fun `a shift reports where every tile came from`() {
+        for (shift in Shift.entries) {
+            val before = Board().apply { deal(Random(shift.ordinal)) }
+            val gaps = Random(9)
+            repeat(60) { before[Board.cell(gaps.nextInt(1, 17), gaps.nextInt(1, 10))] = 0 }
+            val after = checkNotNull(Board.decode(before.encode()))
+            val origins = shift.apply(after) ?: IntArray(Board.SIZE) { it }
+            val occupied = (0 until Board.SIZE).filter { after[it] != 0 }
+            for (cell in occupied) assertEquals("$shift", before[origins[cell]], after[cell])
+            assertEquals("$shift", occupied.size, occupied.map { origins[it] }.toSet().size)
+        }
+    }
+
+    @Test
     fun `a hint prefers the selected tile`() {
         val board = checkNotNull(Board.decode("aa".padEnd(142, '.') + "bb"))
         val last = Board.cell(16, 9)
