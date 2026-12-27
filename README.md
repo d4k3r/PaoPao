@@ -67,7 +67,17 @@ There is no game loop. The screen is drawn when something changes and stays unto
 | Removing a pair | about 13 |
 | Paused | 0 |
 
-Measured on an Android 16 emulator, where a waiting board takes about 3 ms of CPU time per second. On a phone nearly all the energy goes into the display, which is why everything around the board is pure black. Judging by screenshots, dark tiles emit about a third of the light of the original colours.
+On a Pixel 8 Pro with Android 17 the whole phone, screen and Wi-Fi included, drew this much:
+
+| Situation | Power | Battery per hour |
+|---|---|---|
+| Thinking, original colours | 770 mW | 3.9 % |
+| Thinking, dark tiles | 690 mW | 3.5 % |
+| Removing a pair every 1.7 seconds | 1260 mW | 6.4 % |
+
+These are averages of 20 to 30 second runs on battery, in a dim room, with wireless debugging on. The battery gauge is noisy, so expect an error of about 0.3 points. The last row was measured with a slightly brighter screen and includes some mobile data traffic.
+
+The energy meters inside the phone are more precise. By them dark tiles save about 60 mW; the gap should grow with brightness, which was not measured. The ticking clock costs about 40 mW, not for the drawing but because every new frame wakes the display from its low refresh rate. All processor cores together took about 65 mW, including the system and the debugging connection.
 
 ## Layout
 
