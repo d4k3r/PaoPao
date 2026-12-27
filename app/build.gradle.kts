@@ -1,6 +1,11 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
 }
+
+// The key is not in the repository. Without it a release build is signed with the debug key.
+val signingFile = rootProject.file("signing/signing.properties")
 
 android {
     namespace = "io.github.d4k3r.paopao"
@@ -15,8 +20,21 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (signingFile.exists()) {
+            val signing = Properties().apply { signingFile.inputStream().use(::load) }
+            create("release") {
+                storeFile = signingFile.resolveSibling(signing.getProperty("store"))
+                storePassword = signing.getProperty("password")
+                keyAlias = signing.getProperty("alias")
+                keyPassword = signing.getProperty("password")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
