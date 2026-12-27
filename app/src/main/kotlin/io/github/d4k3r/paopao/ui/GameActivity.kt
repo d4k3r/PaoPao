@@ -46,7 +46,8 @@ class GameActivity : Activity() {
     private lateinit var menu: View
 
     private var sounds: Sounds? = null
-    private var game: Game? = null
+    internal var game: Game? = null
+        private set
     private var playing = false
     private var clockSyncedAt = 0L
 

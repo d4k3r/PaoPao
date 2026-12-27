@@ -7,6 +7,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PointF
 import android.graphics.RectF
 import android.os.SystemClock
 import android.util.AttributeSet
@@ -52,7 +53,7 @@ class BoardView(context: Context, attributes: AttributeSet?) : View(context, att
     private var lane = 0f                           // room around the tiles for the line
 
     private val pictureBounds = RectF()
-    private val picturePaint = Paint(Paint.FILTER_BITMAP_FLAG).apply { alpha = 170 }
+    private val picturePaint = Paint(Paint.FILTER_BITMAP_FLAG).apply { alpha = 115 }
     private val routePath = Path()
     private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
@@ -256,10 +257,20 @@ class BoardView(context: Context, attributes: AttributeSet?) : View(context, att
         val row = ((y - top) / tileHeight).toInt().coerceIn(0, Board.ROWS - 1)
         val shown = Board.cell(column + 1, row + 1)
 
-        val sliding = sliding
-        val elapsed = if (sliding == null) 0 else SystemClock.uptimeMillis() - sliding.startedAt
-        if (sliding == null || elapsed > ROUTE_MS + SLIDE_MS / 2) return shown.takeIf { board[it] != 0 }
-        return (0 until Board.SIZE).firstOrNull { board[it] != 0 && sliding.originOf(it) == shown }
+        return (0 until Board.SIZE).firstOrNull { board[it] != 0 && shownAt(it) == shown }
+    }
+
+    /** The cell where the player sees a tile now: until a slide is half over, the old one. */
+    private fun shownAt(cell: Int): Int {
+        val sliding = sliding ?: return cell
+        val elapsed = SystemClock.uptimeMillis() - sliding.startedAt
+        return if (elapsed > ROUTE_MS + SLIDE_MS / 2) cell else sliding.originOf(cell)
+    }
+
+    /** Where to put a finger to hit the tile of this cell. */
+    internal fun touchPoint(cell: Int): PointF {
+        val shown = shownAt(cell)
+        return PointF(middleX(Board.x(shown)), middleY(Board.y(shown)))
     }
 
     private companion object {
