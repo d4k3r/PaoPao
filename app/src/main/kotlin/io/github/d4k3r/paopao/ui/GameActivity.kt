@@ -1,5 +1,6 @@
 package io.github.d4k3r.paopao.ui
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -116,6 +117,8 @@ class GameActivity : Activity() {
         sounds = null
     }
 
+    /** Android 13 and newer use [pauseOnBack] instead. */
+    @SuppressLint("GestureBackNavigation")
     @Deprecated("Only Android 12 and older call this")
     override fun onBackPressed() {
         @Suppress("DEPRECATION")
@@ -172,7 +175,7 @@ class GameActivity : Activity() {
 
         val selected = boardView.selected
         if (selected == null) {
-            select(cell)
+            select(cell, Effect.SELECT)
             return
         }
         if (selected == cell) {
@@ -185,8 +188,7 @@ class GameActivity : Activity() {
         val removal = game.remove(selected, cell)
         if (removal == null) {
             // Go on with the tile just tapped, that is nearly always what the player wants.
-            boardView.selected = cell
-            play(if (before[selected] == before[cell]) Effect.WRONG else Effect.SELECT)
+            select(cell, if (before[selected] == before[cell]) Effect.WRONG else Effect.SELECT)
             return
         }
         play(Effect.MATCH)
@@ -198,18 +200,20 @@ class GameActivity : Activity() {
         }
     }
 
-    private fun select(cell: Int) {
+    private fun select(cell: Int, effect: Effect) {
         val hint = boardView.hint
-        if (hint != null && cell != hint.from && cell != hint.to) boardView.hint = null
+        if (hint != null && cell !in hint) boardView.hint = null
         boardView.selected = cell
-        play(Effect.SELECT)
+        play(effect)
     }
 
     private fun showHint() {
         val game = game ?: return
         if (!playing || game.phase != Phase.PLAYING) return
         keepScreenOn()
-        boardView.hint = game.board.findMove(preferred = boardView.selected)
+        val hint = game.board.findMove(preferred = boardView.selected) ?: return
+        if (boardView.selected?.let { it in hint } == false) boardView.selected = null
+        boardView.hint = hint
     }
 
     /** Continues after a pair was removed and nothing is left to do on the board. */
@@ -270,7 +274,9 @@ class GameActivity : Activity() {
 
     private fun pause() {
         stopPlaying()
-        showStartMenu()
+        // The time may have run out at this very moment.
+        val finished = game?.takeIf { it.isOver }
+        if (finished != null) showResult(finished) else showStartMenu()
     }
 
     private fun showStartMenu() {

@@ -9,7 +9,9 @@ import kotlin.math.max
 import kotlin.math.min
 
 /** Two tiles that can be removed and the corner points of the line between them. */
-class Move(val from: Int, val to: Int, val route: IntArray)
+class Move(val from: Int, val to: Int, val route: IntArray) {
+    operator fun contains(cell: Int) = cell == from || cell == to
+}
 
 /**
  * The line between two tiles: at most two turns, never across another tile. Returns its corner

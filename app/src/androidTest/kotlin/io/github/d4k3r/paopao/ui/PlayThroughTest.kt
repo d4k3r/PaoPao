@@ -107,6 +107,37 @@ class PlayThroughTest {
         }
     }
 
+    @Test
+    fun aWrongPairKeepsTheSecondTileAndHidesTheHint() {
+        val gaps = ".".repeat(125)
+        open("1 1 0 10 600000 0 PLAYING aa..............bcb$gaps")
+        press(R.id.menu_primary)
+        press(R.id.hint)
+        onScreen {
+            val board = activity.findViewById<BoardView>(R.id.board)
+            val a = Board.cell(1, 1)
+            val c = Board.cell(2, 2)
+            touch(a)
+            assertEquals("the hint stays while it is followed", a, board.hint?.from)
+            touch(c)
+            assertEquals(c, board.selected)
+            assertNull(board.hint)
+            assertEquals(0, activity.game?.score)
+
+            touch(c)
+            assertNull("a second touch lets go of the tile", board.selected)
+        }
+    }
+
+    @Test
+    fun theClockEndsTheGame() {
+        open("1 3 500 2 700 0 PLAYING aabb" + ".".repeat(140))
+        press(R.id.menu_primary)
+        waitUntil("result") { shown(R.id.menu) }
+        assertEquals(Phase.TIME_UP, onScreen { activity.game?.phase })
+        assertEquals("500 points and two reshuffles", 600, GameStore(context).record)
+    }
+
     private fun open(save: String?) {
         if (save != null) GameStore(context).game = Game.restore(save)
         val intent = Intent(context, GameActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

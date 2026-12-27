@@ -157,7 +157,7 @@ class BoardView(context: Context, attributes: AttributeSet?) : View(context, att
         val hint = hint
         for (cell in 0 until Board.SIZE) {
             if (board[cell] == 0) continue
-            val marked = cell == selected || cell == hint?.from || cell == hint?.to
+            val marked = cell == selected || hint != null && cell in hint
             tiles.draw(canvas, board[cell], marked, tileLeft(cell), tileTop(cell))
         }
         hint?.let {
